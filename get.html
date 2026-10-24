@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get Bréwlette</title>
-<meta name="description" content="Bréwlette picks who makes the next round of tea and coffee. Get the app for iPhone or Android.">
+<meta name="description" content="Bréwlette picks who makes the next round of tea and coffee. Coming soon to iPhone and Android.">
 <style>
   body {
     margin: 0;
@@ -22,20 +22,18 @@
   }
   h1 { font-size: 2rem; margin-bottom: 8px; }
   p.tagline { color: #8A7563; margin-bottom: 32px; }
-  .stores { display: flex; flex-direction: column; gap: 14px; align-items: center; margin-bottom: 28px; }
-  .stores a, .stores span.soon {
+  .stores { display: flex; flex-direction: column; gap: 14px; align-items: center; margin: 28px 0; }
+  .stores span {
     display: block;
     width: 260px;
     padding: 12px 20px;
     border-radius: 999px;
     font-weight: 600;
-    text-decoration: none;
+    background: #EAD9C6;
+    color: #8A7563;
     box-sizing: border-box;
   }
-  .stores a { background: #C1694B; color: #fff; }
-  .stores span.soon { background: #EAD9C6; color: #8A7563; }
   .note { color: #8A7563; font-size: 0.95rem; margin: 6px 0; }
-  .note a { color: #A85C3F; }
   .small { margin-top: 48px; font-size: 0.9rem; }
   .small a { color: #8A7563; margin: 0 8px; }
 </style>
@@ -46,50 +44,17 @@
   <p class="tagline">Whoever the wheel picks, brews.</p>
   <p>Someone invited you to Bréwlette, the app that picks who makes the next round of tea and coffee.</p>
 
-  <div class="stores" id="stores"></div>
-  <p class="note" id="join-note">Once you have the app, tap <strong>Join a group</strong> and enter the code you were sent.</p>
-  <p class="note" id="beta-note" hidden>iPhone: the app is in testing right now. <a id="beta-link" href="#">Join the beta on TestFlight</a>.</p>
+  <div class="stores">
+    <span>App Store: coming soon</span>
+    <span>Google Play: coming soon</span>
+  </div>
+
+  <p class="note">Once you have the app, tap <strong>Join a group</strong> and enter the code you were sent.</p>
 
   <p class="small">
     <a href="privacy-policy.html">Privacy Policy</a>
     <a href="support.html">Support</a>
   </p>
 </div>
-
-<script>
-  // Fill these in as each store listing goes live. Leave a value empty and
-  // that store shows "Coming soon" instead of a link that goes nowhere.
-  var APP_STORE_URL = "";   // e.g. https://apps.apple.com/app/id6818212605
-  var PLAY_STORE_URL = "";  // e.g. https://play.google.com/store/apps/details?id=com.craigmarks.brewlette
-  var TESTFLIGHT_URL = "https://testflight.apple.com/join/4p4P42XS"; // shown only while the App Store link is empty
-
-  var ua = navigator.userAgent || "";
-  var isIOS = /iPhone|iPad|iPod/.test(ua);
-  var isAndroid = /Android/.test(ua);
-
-  // On a phone with a live store link, go straight there.
-  if (isIOS && APP_STORE_URL) { window.location.replace(APP_STORE_URL); }
-  if (isAndroid && PLAY_STORE_URL) { window.location.replace(PLAY_STORE_URL); }
-
-  function addStore(label, url, soonLabel) {
-    var box = document.getElementById("stores");
-    var el = document.createElement(url ? "a" : "span");
-    if (url) { el.href = url; el.textContent = label; }
-    else { el.className = "soon"; el.textContent = soonLabel; }
-    box.appendChild(el);
-  }
-
-  // Show the store that matches the device first.
-  var order = isAndroid ? ["play", "app"] : ["app", "play"];
-  order.forEach(function (which) {
-    if (which === "app") addStore("Get it on the App Store", APP_STORE_URL, "App Store: coming soon");
-    else addStore("Get it on Google Play", PLAY_STORE_URL, "Google Play: coming soon");
-  });
-
-  if (!APP_STORE_URL && TESTFLIGHT_URL) {
-    document.getElementById("beta-link").href = TESTFLIGHT_URL;
-    document.getElementById("beta-note").hidden = false;
-  }
-</script>
 </body>
 </html>
